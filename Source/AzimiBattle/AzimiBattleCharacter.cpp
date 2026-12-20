@@ -1,4 +1,5 @@
 #include "AzimiBattleCharacter.h"
+#include "AzimiHealthComponent.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -12,6 +13,8 @@ AAzimiBattleCharacter::AAzimiBattleCharacter()
     GetCharacterMovement()->RotationRate = FRotator(0.f, 540.f, 0.f);
     GetCharacterMovement()->MaxWalkSpeed = NormalWalkSpeed;
     GetCharacterMovement()->GetNavAgentPropertiesRef().bCanCrouch = true;
+
+    HealthComponent = CreateDefaultSubobject<UAzimiHealthComponent>(TEXT("HealthComponent"));
 
     USpringArmComponent* Arm = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraArm"));
     Arm->SetupAttachment(RootComponent);
@@ -52,23 +55,7 @@ void AAzimiBattleCharacter::MoveRight(float Value)
 
 void AAzimiBattleCharacter::Turn(float Value) { AddControllerYawInput(Value); }
 void AAzimiBattleCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
-
-void AAzimiBattleCharacter::StartSprint()
-{
-    GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
-}
-
-void AAzimiBattleCharacter::StopSprint()
-{
-    GetCharacterMovement()->MaxWalkSpeed = NormalWalkSpeed;
-}
-
-void AAzimiBattleCharacter::StartCrouch()
-{
-    Crouch();
-}
-
-void AAzimiBattleCharacter::StopCrouch()
-{
-    UnCrouch();
-}
+void AAzimiBattleCharacter::StartSprint() { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
+void AAzimiBattleCharacter::StopSprint() { GetCharacterMovement()->MaxWalkSpeed = NormalWalkSpeed; }
+void AAzimiBattleCharacter::StartCrouch() { Crouch(); }
+void AAzimiBattleCharacter::StopCrouch() { UnCrouch(); }
