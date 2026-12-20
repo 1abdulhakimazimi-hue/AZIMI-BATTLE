@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "",
+  "Category": "Games",
+  "Description": "AZIMI BATTLE - Afghanistan-themed battle royale prototype",
+  "Modules": [
+    {
+      "Name": "AzimiBattle",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
